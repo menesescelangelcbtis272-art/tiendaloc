@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3 class="text-success mb-4">Inventario de Productos</h3>
+
+<div class="row mb-3">
+  {% for cat, cantidad in conteo.items() %}
+  <div class="col-md-3 col-sm-6 mb-2">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h6 class="mb-1">{{ cat }}</h6>
+        <h3 class="text-success">{{ cantidad }}</h3>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="text-end mb-3">
+  <a href="{{ url_for('create') }}" class="btn btn-success">➕ Agregar producto</a>
+</div>
+
+<div class="row g-4">
+  {% for p in items %}
+  <div class="col-md-3 col-sm-6">
+    <div class="card h-100 shadow-sm">
+      {% if p.imagen %}
+      <img src="{{ url_for('static', filename='uploads/' + p.imagen) }}" class="card-img-top" alt="{{ p.nombre }}">
+      {% endif %}
+      <div class="card-body d-flex flex-column">
+        <h5 class="text-success">{{ p.nombre }}</h5>
+        <p class="mb-1">💲 {{ '%.2f'|format(p.precio) }}</p>
+        <p class="mb-1">📦 {{ p.cantidad }}</p>
+        <p class="small text-muted">{{ p.categoria }}</p>
+        <div class="mt-auto d-flex gap-2">
+          <a href="{{ url_for('edit', id=p._id) }}" class="btn btn-sm btn-outline-primary w-50">Editar</a>
+          <form action="{{ url_for('delete', id=p._id) }}" method="POST" onsubmit="return confirm('¿Eliminar producto?');" class="w-50">
+            <button class="btn btn-sm btn-outline-danger w-100">Eliminar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

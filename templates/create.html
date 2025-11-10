@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-lg p-4" style="border-radius: 15px;">
+    <h3 class="text-success mb-4 text-center fw-bold">➕ Agregar nuevo producto</h3>
+    <form method="POST" enctype="multipart/form-data">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Nombre</label>
+          <input name="nombre" class="form-control" placeholder="Ej. Refresco Coca-Cola" required>
+        </div>
+        <div class="col-md-3 mb-3">
+          <label class="form-label">Precio ($)</label>
+          <input type="number" name="precio" step="0.01" class="form-control" required>
+        </div>
+        <div class="col-md-3 mb-3">
+          <label class="form-label">Cantidad</label>
+          <input type="number" name="cantidad" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Proveedor</label>
+          <input name="proveedor" class="form-control" placeholder="Ej. Coca-Cola Company">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Categoría</label>
+          <select name="categoria" class="form-select">
+            {% for c in categorias %}
+              <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea name="descripcion" class="form-control" placeholder="Detalles del producto" rows="3"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Imagen del producto</label>
+        <input type="file" name="imagen" accept="image/*" class="form-control">
+        <small class="text-muted">Selecciona una imagen desde tu dispositivo.</small>
+      </div>
+
+      <div class="text-center mt-3">
+        <button class="btn btn-success px-5 py-2 fw-bold">Guardar producto</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

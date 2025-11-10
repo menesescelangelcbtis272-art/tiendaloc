@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3 class="text-primary mb-4">Editar producto</h3>
+
+<form method="POST" enctype="multipart/form-data" class="card p-4 shadow">
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label fw-semibold">Nombre</label>
+      <input name="nombre" class="form-control" value="{{ producto.nombre }}" required>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label class="form-label fw-semibold">Precio</label>
+      <input type="number" name="precio" class="form-control" step="0.01" value="{{ producto.precio }}" required>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label class="form-label fw-semibold">Cantidad</label>
+      <input type="number" name="cantidad" class="form-control" value="{{ producto.cantidad }}" required>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label class="form-label fw-semibold">Proveedor</label>
+      <input name="proveedor" class="form-control" value="{{ producto.proveedor }}">
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-semibold">Descripción</label>
+    <textarea name="descripcion" class="form-control" rows="3">{{ producto.descripcion }}</textarea>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-semibold">Categoría</label>
+    <select name="categoria" class="form-select">
+      {% for c in categorias %}
+        <option value="{{ c }}" {% if producto.categoria == c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-semibold">Imagen del producto</label>
+    {% if producto.imagen %}
+      <div class="mb-2">
+        <img src="{{ url_for('static', filename='uploads/' + producto.imagen) }}" alt="Imagen actual" class="img-thumbnail" style="max-height: 150px;">
+      </div>
+    {% endif %}
+    <input type="file" name="imagen" class="form-control">
+    <small class="text-muted">Deja vacío si no deseas cambiar la imagen.</small>
+  </div>
+
+  <div class="text-end">
+    <button class="btn btn-primary">💾 Guardar cambios</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

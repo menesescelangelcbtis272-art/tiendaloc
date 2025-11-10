@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+  <div class="card shadow-lg p-4" style="width: 420px; border-radius: 12px;">
+    <div class="text-center mb-3">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" width="72" class="mb-2">
+      <h4 class="text-success fw-bold">Crear cuenta</h4>
+    </div>
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Correo electrónico</label>
+        <input name="correo" type="email" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+        <input name="password" type="password" class="form-control" required>
+      </div>
+      <button class="btn btn-success w-100 py-2">Registrar</button>
+    </form>
+    <div class="text-center mt-3">
+      <p class="mb-0">¿Ya tienes cuenta? <a href="{{ url_for('login') }}" class="text-success fw-bold">Inicia sesión</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
